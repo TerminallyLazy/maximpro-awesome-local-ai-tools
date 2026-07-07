@@ -7,6 +7,7 @@
 - [Overview](#overview)
 - [Memary](#memary)
 - [Letta](#letta)
+- [Tree Ring Memory](#tree-ring-memory)
 - [LocalRecall](#localrecall)
 - [Obsidian + Plugins](#obsidian--plugins)
 - [Supermemory](#supermemory)
@@ -230,6 +231,71 @@ response = client.send_message(
 - Resource intensive
 - Learning curve
 - Memory overhead
+
+---
+
+## Tree Ring Memory
+
+**Local-first memory lifecycle for coding agents**
+
+[Website](https://terminallylazy.github.io/Tree-Ring-Memory/) | [GitHub](https://github.com/TerminallyLazy/Tree-Ring-Memory) | [Documentation](https://github.com/TerminallyLazy/Tree-Ring-Memory#readme)
+
+### Overview
+
+Tree Ring Memory is a Rust CLI/TUI for project-scoped agent memory. It stores memories locally in SQLite with FTS recall, source-linked evidence, audit commands, consolidation, redaction, and explicit forgetting.
+
+### Features
+
+- **Project-Scoped Storage**: Keeps memory under a local `.tree-ring` root
+- **SQLite/FTS Recall**: Searches remembered decisions, lessons, and evidence locally
+- **Lifecycle Controls**: Supports recall, remember, evidence capture, audit, consolidation, redaction, and deletion
+- **Agent Guidance**: Generates portable `AGENTS.md`, `SKILL.md`, and CLI guidance for coding-agent workflows
+- **TUI Included**: Provides a terminal operator console for inspecting memory state
+- **No Cloud Dependency**: Core workflow runs without hosted APIs
+
+### Installation
+
+```bash
+brew tap TerminallyLazy/tree-ring
+brew install tree-ring
+```
+
+### Quick Start
+
+```bash
+tree-ring init
+tree-ring remember "Use project-scoped recall before risky release changes." --event-type lesson --scope project
+tree-ring recall "release changes"
+tree-ring evidence "The eval passed after the fix." --outcome promoted --evidence-ref evals/run-042
+tree-ring audit --audit-type sensitive
+tree-ring forget mem_example --mode redact --reason "remove sensitive detail"
+```
+
+### System Requirements
+
+| Component | Minimum | Recommended |
+|-----------|---------|-------------|
+| RAM | 512MB | 1GB+ |
+| Storage | 10MB+ | 1GB+ for long histories |
+| Platform | macOS/Linux | macOS with Homebrew or Linux with Cargo |
+
+### Pricing
+
+**Free and Open Source** (MIT License)
+
+### Pros & Cons
+
+**Pros:**
+- Local SQLite storage
+- Explicit audit and forgetting commands
+- Source-linked evidence capture
+- Framework-agnostic agent guidance
+- CLI and TUI interfaces
+
+**Cons:**
+- Focused on coding-agent workflows
+- Uses SQLite/FTS rather than vector embeddings
+- Early project with a smaller community
 
 ---
 
@@ -556,15 +622,15 @@ Cloud option available
 
 ## Comparison Table
 
-| Feature | Memary | Letta | LocalRecall | Obsidian | Supermemory | Khoj |
-|---------|--------|-------|-------------|----------|-------------|------|
-| **Ease of Setup** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ |
-| **Memory Management** | ✅ | ✅✅ | ❌ | ❌ | ❌ | ❌ |
-| **Semantic Search** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Knowledge Graph** | ✅ | ❌ | ❌ | Plugin | ❌ | ❌ |
-| **Local LLM** | ✅ | ✅ | ❌ | Plugin | ⚠️ | ✅ |
-| **UI Included** | ❌ | ✅ | CLI | ✅ | ✅ | ✅ |
-| **Best For** | Agents | Long-term memory | Simple search | Note-taking | Bookmarks | Personal AI |
+| Feature | Memary | Letta | Tree Ring | LocalRecall | Obsidian | Supermemory | Khoj |
+|---------|--------|-------|-----------|-------------|----------|-------------|------|
+| **Ease of Setup** | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **Memory Management** | ✅ | ✅✅ | ✅✅ | ❌ | ❌ | ❌ | ❌ |
+| **Semantic Search** | ✅ | ✅ | FTS | ✅ | ✅ | ✅ | ✅ |
+| **Knowledge Graph** | ✅ | ❌ | ❌ | ❌ | Plugin | ❌ | ❌ |
+| **Local LLM** | ✅ | ✅ | N/A | ❌ | Plugin | ⚠️ | ✅ |
+| **UI Included** | ❌ | ✅ | CLI/TUI | CLI | ✅ | ✅ | ✅ |
+| **Best For** | Agents | Long-term memory | Coding-agent memory | Simple search | Note-taking | Bookmarks | Personal AI |
 
 ---
 
